@@ -15,20 +15,18 @@
   }
 }
 
-/* Custom Variants for js/nojs (from old plugin) */
-@custom-variant js (.js &);
-@custom-variant nojs (.no-js &);
-
-html,
-body,
-#__nuxt {
-  @apply h-full text-pearl-white;
-  background: linear-gradient(to bottom, #002B49, #0077B6);
-  background-attachment: fixed;
+/* Smooth anchor scrolling for users who don't prefer reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html,
 body {
+  @apply h-full text-pearl-white;
+  background: linear-gradient(to bottom, #002B49, #0077B6);
+  background-attachment: fixed;
   font-family: 'Outfit', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 }
 

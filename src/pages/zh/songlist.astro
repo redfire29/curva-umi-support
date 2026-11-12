@@ -14,6 +14,6 @@ const songListCollection = await getCollection('songs');
 const songListArray = songListCollection.length > 0 ? songListCollection[0].data : [];
 ---
 
-<Layout title={title}>
+<Layout title={title} description={messages["songlist-page-desc"]} pageType="songlist">
   <SonglistContent client:load locale={locale} messages={messages} songListArray={songListArray} />
 </Layout>

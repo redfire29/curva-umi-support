@@ -7,6 +7,6 @@ const locale = "ja";
 const messages = ui[locale];
 ---
 
-<Layout title="Curva Umi Support">
+<Layout title={messages["site-title"]} pageType="profile">
   <IndexContent client:idle locale={locale} messages={messages} />
 </Layout>

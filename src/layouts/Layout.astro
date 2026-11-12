@@ -8,15 +8,22 @@ import { ui } from "../i18n/ui";
 interface Props {
     title?: string;
     description?: string;
-    frontmatter?: { title?: string; description?: string }; // Fallback if using markdown layout
+    pageType?: "profile" | "songlist";
+    frontmatter?: { title?: string; description?: string };
 }
 
 const { currentLocale } = Astro;
 const locale = currentLocale || "ja";
+const htmlLang = locale === "ja" ? "ja" : "zh-TW";
 const messages = ui[locale as keyof typeof ui] || ui["ja"];
+const siteTitle = messages["site-title"];
 
-const { title, description } = Astro.props;
-const displayTitle = title || Astro.props.frontmatter?.title || "Home";
+const { title, description, pageType = "profile" } = Astro.props;
+const rawTitle = title || Astro.props.frontmatter?.title;
+const fullTitle =
+    !rawTitle || rawTitle === siteTitle
+        ? siteTitle
+        : `${rawTitle} - ${siteTitle}`;
 const displayDescription =
     description ||
     Astro.props.frontmatter?.description ||
@@ -45,7 +52,6 @@ const zhURL = getAbsoluteLocaleUrl("zh", slug);
 const ogLocale = locale === "ja" ? "ja_JP" : "zh_TW";
 const ogLocaleAlternate = locale === "ja" ? "zh_TW" : "ja_JP";
 
-// Remove base path /curva-umi-support
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(
     "/curva-umi-support/og-image.jpeg",
@@ -53,6 +59,43 @@ const ogImage = new URL(
 ).toString();
 
 const siteURL = new URL(base, Astro.site).toString();
+const personEntity = {
+    "@type": "Person",
+    "@id": `${siteURL}#curva-umi`,
+    "name": "來羽うみ",
+    "alternateName": "Curva Umi",
+    "image": ogImage,
+    "url": "https://x.com/curva_umi",
+    "sameAs": [
+        "https://www.youtube.com/@curvaumi",
+        "https://x.com/curva_umi"
+    ]
+};
+
+const pageNode =
+    pageType === "songlist"
+        ? {
+              "@type": "CollectionPage",
+              "@id": `${canonicalURL}#collection`,
+              "url": canonicalURL.toString(),
+              "name": fullTitle,
+              "description": displayDescription,
+              "inLanguage": locale === "ja" ? "ja-JP" : "zh-TW",
+              "isPartOf": { "@id": `${siteURL}#website` },
+              "about": personEntity
+          }
+        : {
+              "@type": "ProfilePage",
+              "@id": `${canonicalURL}#profile`,
+              "url": canonicalURL.toString(),
+              "name": fullTitle,
+              "description": displayDescription,
+              "inLanguage": locale === "ja" ? "ja-JP" : "zh-TW",
+              "isPartOf": { "@id": `${siteURL}#website` },
+              "mainEntity": personEntity,
+              "about": personEntity
+          };
+
 const schemaData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -60,41 +103,22 @@ const schemaData = {
             "@type": "WebSite",
             "@id": `${siteURL}#website`,
             "url": siteURL,
-            "name": "來羽うみSupport",
-            "description": displayDescription,
+            "name": siteTitle,
+            "description": messages["site-description"],
             "inLanguage": locale === "ja" ? "ja-JP" : "zh-TW"
         },
-        {
-            "@type": "ProfilePage",
-            "@id": `${canonicalURL}#profile`,
-            "url": canonicalURL.toString(),
-            "name": `${displayTitle} - 來羽うみSupport`,
-            "isPartOf": {
-                "@id": `${siteURL}#website`
-            },
-            "mainEntity": {
-                "@type": "Person",
-                "name": "來羽うみ",
-                "alternateName": "Curva Umi",
-                "image": ogImage,
-                "url": "https://x.com/curva_umi",
-                "sameAs": [
-                    "https://www.youtube.com/@curvaumi",
-                    "https://x.com/curva_umi"
-                ]
-            }
-        }
+        pageNode
     ]
 };
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={htmlLang}>
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             rel="preload"
             as="style"
@@ -142,7 +166,6 @@ const schemaData = {
         <link rel="alternate" hreflang="ja" href={jaURL} />
         <link rel="alternate" hreflang="zh-TW" href={zhURL} />
         <meta name="generator" content={Astro.generator} />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta
             name="keywords"
             content="來羽うみSupport,curva-umi-support,curva umi support,來羽うみ,Curva Umi"
@@ -154,33 +177,27 @@ const schemaData = {
         <meta property="og:locale:alternate" content={ogLocaleAlternate} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalURL} />
-        <meta
-            property="og:title"
-            content={`${displayTitle} - 來羽うみSupport`}
-        />
+        <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={displayDescription} />
         <meta property="og:image" content={ogImage} />
 
         <!-- Twitter -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content={`${displayTitle} - 來羽うみSupport`}
-        />
+        <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={displayDescription} />
         <meta name="twitter:image" content={ogImage} />
 
-        <title>{displayTitle} - 來羽うみSupport</title>
+        <title>{fullTitle}</title>
         <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaData)} />
         <slot name="head" />
     </head>
     <body class="flex flex-col h-full text-pearl-white min-h-screen">
-        <AppHeader client:idle locale={locale} messages={messages} isDark={isDarkHeader} />
-        <div class="flex-1 flex flex-col">
+        <AppHeader client:idle locale={locale} messages={messages} isDark={isDarkHeader} isSonglist={pageType === "songlist"} />
+        <main class="flex-1 flex flex-col">
             <div class="w-full mx-auto flex-1 h-full">
                 <slot />
             </div>
-        </div>
+        </main>
         <AppFooter client:visible locale={locale} messages={messages} />
 
         <script>

@@ -7,6 +7,6 @@ const locale = "zh";
 const messages = ui[locale];
 ---
 
-<Layout title="來羽うみSupport">
+<Layout title={messages["site-title"]} pageType="profile">
   <IndexContent client:idle locale={locale} messages={messages} />
 </Layout>
