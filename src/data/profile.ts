@@ -168,6 +168,12 @@ export const designList: DesignEntry[] = [
 
 export const historyList: HistoryItem[] = [
   {
+    time: "2026-11-22",
+    contentKey: "history-20261122-1",
+    link: "https://www.youtube.com/watch?v=LKi2knyUfho",
+    songlistDate: "2026/11/22",
+  },
+  {
     time: "2026-10-25",
     contentKey: "history-20261025-1",
     link: "https://www.youtube.com/watch?v=T0bBVmfl2ZM",

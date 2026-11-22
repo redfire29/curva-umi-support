@@ -1,5 +1,83 @@
 [
     {
+        "date": "2026/11/22",
+        "streamName": "【#歌枠】今年やり残していたボカロチャレンジ歌枠🎤來羽うみ🐧⚽️/Curva Umi Singing Stream【#新人vtuber 】",
+        "showList": true,
+        "showDate": true,
+        "songList": [
+            {
+                "showDate": true,
+                "songName": "海色バスルーム",
+                "singer": "來羽うみ",
+                "songTime": "00:00:16",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=16s"
+            },
+            {
+                "showDate": true,
+                "songName": "みくみくにしてあげる♪",
+                "singer": "ika feat. 初音ミク",
+                "songTime": "00:12:41",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=761s"
+            },
+            {
+                "showDate": true,
+                "songName": "ペテン師が笑う頃に",
+                "singer": "梨本うい feat. 初音ミク",
+                "songTime": "00:17:28",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=1048s"
+            },
+            {
+                "showDate": true,
+                "songName": "妄想感傷代償連盟",
+                "singer": "DECO*27 feat. 初音ミク",
+                "songTime": "00:24:18",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=1458s"
+            },
+            {
+                "showDate": true,
+                "songName": "ヒバナ",
+                "singer": "DECO*27 feat. 初音ミク",
+                "songTime": "00:28:57",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=1737s"
+            },
+            {
+                "showDate": true,
+                "songName": "パラジクロロベンゼン",
+                "singer": "オワタP feat. 鏡音レン",
+                "songTime": "00:35:28",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=2128s"
+            },
+            {
+                "showDate": true,
+                "songName": "初音ミクの暴走",
+                "singer": "cosMo＠暴走P feat. 初音ミク",
+                "songTime": "00:42:18",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=2538s"
+            },
+            {
+                "showDate": true,
+                "songName": "初音ミクの消失",
+                "singer": "cosMo＠暴走P feat. 初音ミク",
+                "songTime": "00:50:47",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=3047s"
+            },
+            {
+                "showDate": true,
+                "songName": "炉心融解",
+                "singer": "iroha(sasaki) feat. 鏡音リン",
+                "songTime": "01:02:14",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=3734s"
+            },
+            {
+                "showDate": true,
+                "songName": "ブラック★ロックシューター",
+                "singer": "ryo(supercell) feat. 初音ミク",
+                "songTime": "01:11:56",
+                "songLink": "https://www.youtube.com/watch?v=LKi2knyUfho&t=4316s"
+            }
+        ]
+    },
+    {
         "date": "2026/10/25",
         "streamName": "【#歌枠】ハロウィン先取り歌枠🎃🦇來羽うみ/Curva Umi Singing Stream【#新人vtuber 】",
         "showList": true,

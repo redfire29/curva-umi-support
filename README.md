@@ -12,6 +12,9 @@
 
 ### 更新list  
 ```
+2026/11/22 - song list update
+- 今年やり残していたボカロチャレンジ歌枠🎤來羽うみ🐧⚽️/Curva Umi Singing Stream
+
 2026/10/25 - song list update
 - ハロウィン先取り歌枠🎃🦇來羽うみ/Curva Umi Singing Stream
 
