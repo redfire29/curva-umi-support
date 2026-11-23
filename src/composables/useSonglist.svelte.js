@@ -8,6 +8,24 @@ const normalizeDateParam = (raw) => {
   return parsed.isValid() ? parsed.format("YYYY/MM/DD") : "";
 };
 
+const normalizeSongLink = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return "";
+  try {
+    const url = new URL(trimmed);
+    url.searchParams.delete("pp");
+    url.searchParams.delete("si");
+    return url.toString();
+  } catch {
+    return trimmed
+      .replace(/([?&])(pp|si)=[^&]*(&|$)/g, (_, sep, _k, tail) =>
+        tail === "&" ? sep : "",
+      )
+      .replace(/[?&]$/, "");
+  }
+};
+
 export function useSonglist(songListArray) {
   const getStreamKey = (item) => {
     if (!item) return "";
@@ -67,7 +85,20 @@ export function useSonglist(songListArray) {
     if (savedFavs) {
       try {
         const parsed = JSON.parse(savedFavs);
-        favorites = Array.isArray(parsed) ? parsed : [];
+        if (Array.isArray(parsed)) {
+          const normalized = Array.from(
+            new Set(parsed.map(normalizeSongLink).filter(Boolean)),
+          );
+          favorites = normalized;
+          if (
+            normalized.length !== parsed.length ||
+            normalized.some((item, idx) => item !== parsed[idx])
+          ) {
+            localStorage.setItem("curva_fav_songs", JSON.stringify(normalized));
+          }
+        } else {
+          favorites = [];
+        }
       } catch (e) {
         console.error("Failed to parse favorites", e);
         favorites = [];
@@ -273,10 +304,12 @@ export function useSonglist(songListArray) {
   };
 
   const toggleFavorite = (songLink) => {
-    if (favorites.includes(songLink)) {
-      favorites = favorites.filter((link) => link !== songLink);
+    const normalizedLink = normalizeSongLink(songLink);
+    if (!normalizedLink) return;
+    if (favorites.includes(normalizedLink)) {
+      favorites = favorites.filter((link) => link !== normalizedLink);
     } else {
-      favorites = [...favorites, songLink];
+      favorites = [...favorites, normalizedLink];
     }
     if (typeof window !== "undefined") {
       localStorage.setItem("curva_fav_songs", JSON.stringify(favorites));
