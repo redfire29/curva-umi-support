@@ -12,6 +12,9 @@
 
 ### 更新list  
 ```
+2026/11/26 - song list update
+- 入浴中風？いい風呂の日歌枠🫧🩵來羽うみ🐧⚽️Curva Umi Singing Stream
+
 2026/11/22 - song list update
 - 今年やり残していたボカロチャレンジ歌枠🎤來羽うみ🐧⚽️/Curva Umi Singing Stream
 

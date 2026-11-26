@@ -1,5 +1,69 @@
 [
     {
+        "date": "2026/11/26",
+        "streamName": "【#歌枠】入浴中風？いい風呂の日歌枠🫧🩵來羽うみ🐧⚽️Curva Umi Singing Stream【#新人vtuber 】",
+        "showList": true,
+        "showDate": true,
+        "songList": [
+            {
+                "showDate": true,
+                "songName": "海色バスルーム",
+                "singer": "來羽うみ",
+                "songTime": "00:00:01",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=1s"
+            },
+            {
+                "showDate": true,
+                "songName": "丸の内サディスティック",
+                "singer": "椎名林檎",
+                "songTime": "00:08:26",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=506s"
+            },
+            {
+                "showDate": true,
+                "songName": "ローリンガール",
+                "singer": "wowaka",
+                "songTime": "00:16:21",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=981s"
+            },
+            {
+                "showDate": true,
+                "songName": "晩餐歌",
+                "singer": "tuki.",
+                "songTime": "00:20:46",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=1246s"
+            },
+            {
+                "showDate": true,
+                "songName": "月のワルツ",
+                "singer": "諫山実生",
+                "songTime": "00:28:31",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=1711s"
+            },
+            {
+                "showDate": true,
+                "songName": "三日月",
+                "singer": "絢香",
+                "songTime": "00:35:43",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=2143s"
+            },
+            {
+                "showDate": true,
+                "songName": "手をつなごう",
+                "singer": "絢香",
+                "songTime": "00:45:38",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=2738s"
+            },
+            {
+                "showDate": true,
+                "songName": "First Love",
+                "singer": "宇多田ヒカル",
+                "songTime": "00:53:09",
+                "songLink": "https://www.youtube.com/watch?v=ZwL6HIZhIT0&t=3189s"
+            }
+        ]
+    },
+    {
         "date": "2026/11/22",
         "streamName": "【#歌枠】今年やり残していたボカロチャレンジ歌枠🎤來羽うみ🐧⚽️/Curva Umi Singing Stream【#新人vtuber 】",
         "showList": true,
