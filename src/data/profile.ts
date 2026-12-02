@@ -92,6 +92,10 @@ export const profileTags: TagItem[] = [
 
 export const videosList: VideoItem[] = [
   {
+    id: "f7XUywNlqXA",
+    title: "【歌ってみた】プラチナ- 坂本真綾/ covered by 來羽うみ",
+  },
+  {
     id: "9hfvOYmCBT4",
     title: "【歌ってみた】深海のリトルクライ- sasakure.UK / covered by 來羽うみ",
   },
@@ -167,6 +171,12 @@ export const designList: DesignEntry[] = [
 ];
 
 export const historyList: HistoryItem[] = [
+  {
+    time: "2026-12-02",
+    contentKey: "history-20261202-1",
+    link: "https://www.youtube.com/watch?v=OB7t_IPi848",
+    songlistDate: "2026/12/02",
+  },
   {
     time: "2026-11-26",
     contentKey: "history-20261126-1",

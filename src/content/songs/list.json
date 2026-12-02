@@ -1,5 +1,83 @@
 [
     {
+        "date": "2026/12/02",
+        "streamName": "【#歌枠】誕生日カウントダウン歌枠🎂レベルが上がった歌声を聴いてぇぇぇ🎤🐧來羽うみ/Curva Umi Singing Stream【#新人vtuber 】",
+        "showList": true,
+        "showDate": true,
+        "songList": [
+            {
+                "showDate": true,
+                "songName": "いけないボーダーライン",
+                "singer": "ワルキューレ (マクロスΔ)",
+                "songTime": "00:00:04",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=4s"
+            },
+            {
+                "showDate": true,
+                "songName": "おやすみせかい",
+                "singer": "來羽うみ",
+                "songTime": "00:11:46",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=706s"
+            },
+            {
+                "showDate": true,
+                "songName": "フリージア",
+                "singer": "Uru",
+                "songTime": "00:18:39",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=1119s"
+            },
+            {
+                "showDate": true,
+                "songName": "創聖のアクエリオン",
+                "singer": "AKINO",
+                "songTime": "00:26:29",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=1589s"
+            },
+            {
+                "showDate": true,
+                "songName": "爆裂愛してる",
+                "singer": "M!LK",
+                "songTime": "00:33:20",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=2000s"
+            },
+            {
+                "showDate": true,
+                "songName": "初恋サイダー",
+                "singer": "Buono!",
+                "songTime": "00:41:39",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=2499s"
+            },
+            {
+                "showDate": true,
+                "songName": "愛言葉III",
+                "singer": "DECO*27 feat. 初音ミク",
+                "songTime": "00:52:12",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=3132s"
+            },
+            {
+                "showDate": true,
+                "songName": "ようこそジャパリパークへ",
+                "singer": "どうぶつビスケッツ×PPP",
+                "songTime": "01:13:39",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=4419s"
+            },
+            {
+                "showDate": true,
+                "songName": "ファンサ",
+                "singer": "mona (CV.夏川椎菜)",
+                "songTime": "01:20:01",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=4801s"
+            },
+            {
+                "showDate": true,
+                "songName": "Everything",
+                "singer": "MISIA",
+                "songTime": "01:27:17",
+                "songLink": "https://www.youtube.com/watch?v=OB7t_IPi848&t=5237s"
+            }
+        ]
+    },
+    {
         "date": "2026/11/26",
         "streamName": "【#歌枠】入浴中風？いい風呂の日歌枠🫧🩵來羽うみ🐧⚽️Curva Umi Singing Stream【#新人vtuber 】",
         "showList": true,
@@ -1503,7 +1581,7 @@
             },
             {
                 "showDate": true,
-                "songName": "おやすみせがい",
+                "songName": "おやすみせかい",
                 "singer": "來羽うみ",
                 "songTime": "01:01:37",
                 "songLink": "https://www.youtube.com/watch?v=TeEt649K6-g&t=3697s"

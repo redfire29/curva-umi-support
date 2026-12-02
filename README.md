@@ -12,6 +12,12 @@
 
 ### 更新list  
 ```
+2026/12/02 - video update
+- 【歌ってみた】プラチナ- 坂本真綾/ covered by 來羽うみ
+
+2026/12/02 - song list update
+- 誕生日カウントダウン歌枠🎂レベルが上がった歌声を聴いてぇぇぇ🎤🐧來羽うみ/Curva Umi Singing Stream
+
 2026/11/26 - song list update
 - 入浴中風？いい風呂の日歌枠🫧🩵來羽うみ🐧⚽️Curva Umi Singing Stream
 
