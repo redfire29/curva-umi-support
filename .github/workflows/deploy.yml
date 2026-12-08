@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate song list
+        run: npm run check:songs
+
+      - name: Astro type check
+        run: npm run check
+
       - name: Build
         run: npm run build
 

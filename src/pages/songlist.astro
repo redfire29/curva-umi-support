@@ -1,15 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SonglistContent from "../components/pages/Songlist.svelte";
-import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { ui } from "../i18n/ui";
 
 const locale = "ja";
 const messages = ui[locale];
 const title = messages["song-list"] || "Song List";
 
-const songListCollection = await getCollection('songs');
-const songListArray = songListCollection.length > 0 ? songListCollection[0].data : [];
+const songListEntry = await getEntry('songs', 'list');
+const songListArray = songListEntry?.data.streams ?? [];
 ---
 
 <Layout title={title} description={messages["songlist-page-desc"]} pageType="songlist">

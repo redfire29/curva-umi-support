@@ -1,6 +1,5 @@
 <script>
   import { onMount } from "svelte";
-  import { gsap } from "gsap";
   import {
     DISCORD_URL,
     TWITTER_URL,
@@ -14,6 +13,7 @@
     designList,
     historyList,
   } from "../../data/profile";
+  import { localePath as buildLocalePath, withBase } from "../../utils/paths";
 
   let { locale = "ja", messages = {} } = $props();
   const t = (key) => messages[key] || key;
@@ -22,7 +22,6 @@
 
   let contentRef;
   let sentinelRef;
-  let wave1, wave2, wave3, wave4;
 
   let playingVideos = $state({});
   let showAllHistory = $state(false);
@@ -32,14 +31,7 @@
     playingVideos[id] = true;
   };
 
-  const localePath = (path) => {
-    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-    const prefix = locale === "ja" ? "" : "/zh";
-    const base = "/curva-umi-support";
-    let url = `${base}${prefix}/${cleanPath}`;
-    if (!url.endsWith("/")) url += "/";
-    return url.replace(/\/+/g, "/");
-  };
+  const localePath = (path) => buildLocalePath(locale, path);
 
   const songlistDateHref = (date) =>
     `${localePath("/songlist")}?date=${encodeURIComponent(date)}`;
@@ -83,34 +75,9 @@
   let isHeaderDark = $state(false);
 
   onMount(() => {
-    if (wave1)
-      gsap.fromTo(
-        wave1,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 20, repeat: -1, ease: "linear" },
-      );
-    if (wave2)
-      gsap.fromTo(
-        wave2,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 15, repeat: -1, ease: "linear" },
-      );
-    if (wave3)
-      gsap.fromTo(
-        wave3,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 10, repeat: -1, ease: "linear" },
-      );
-    if (wave4)
-      gsap.fromTo(
-        wave4,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 6, repeat: -1, ease: "linear" },
-      );
-
-    let observer;
+    let headerObserver;
     if (sentinelRef) {
-      observer = new IntersectionObserver(
+      headerObserver = new IntersectionObserver(
         ([entry]) => {
           const isDark = entry.boundingClientRect.top <= 80;
           isHeaderDark = isDark;
@@ -120,11 +87,41 @@
         },
         { rootMargin: "-80px 0px 0px 0px" },
       );
-      observer.observe(sentinelRef);
+      headerObserver.observe(sentinelRef);
+    }
+
+    let revealObserver;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!prefersReducedMotion && contentRef) {
+      const revealEls = Array.from(contentRef.querySelectorAll("[data-reveal]"));
+      const viewportHeight = window.innerHeight;
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("reveal-pending");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > viewportHeight * 0.92) {
+          el.classList.add("reveal-pending");
+          revealObserver.observe(el);
+        }
+      });
     }
 
     return () => {
-      if (observer) observer.disconnect();
+      if (headerObserver) headerObserver.disconnect();
+      if (revealObserver) revealObserver.disconnect();
     };
   });
 </script>
@@ -152,7 +149,7 @@
   >
     <div class="flex items-center justify-center">
       <img
-        src="/curva-umi-support/img/logo.jpeg"
+        src={withBase("/img/logo.jpeg")}
         class="h-[100px] md:h-[150px] w-auto max-w-full object-contain transition-all duration-300"
         alt="Curva Umi Logo"
         width="1500"
@@ -198,10 +195,10 @@
           />
         </defs>
         <g class="parallax">
-          <use bind:this={wave1} href="#gentle-wave" x="-40" y="0" fill="rgba(0, 43, 73, 0.3)" />
-          <use bind:this={wave2} href="#gentle-wave" x="-40" y="3" fill="rgba(0, 43, 73, 0.5)" />
-          <use bind:this={wave3} href="#gentle-wave" x="-40" y="5" fill="rgba(0, 43, 73, 0.7)" />
-          <use bind:this={wave4} href="#gentle-wave" x="-40" y="7" fill="#002B49" />
+          <use class="wave-layer" style="--wave-duration: 20s;" href="#gentle-wave" x="-40" y="0" fill="rgba(0, 43, 73, 0.3)" />
+          <use class="wave-layer" style="--wave-duration: 15s;" href="#gentle-wave" x="-40" y="3" fill="rgba(0, 43, 73, 0.5)" />
+          <use class="wave-layer" style="--wave-duration: 10s;" href="#gentle-wave" x="-40" y="5" fill="rgba(0, 43, 73, 0.7)" />
+          <use class="wave-layer" style="--wave-duration: 6s;" href="#gentle-wave" x="-40" y="7" fill="#002B49" />
         </g>
       </svg>
     </div>
@@ -231,13 +228,13 @@
         <section class="glass-card p-[20px] md:p-[40px] text-center">
           <div class="flex items-center justify-center gap-[10px] flex-wrap">
             <p
-              data-aos="fade-up"
+              data-reveal
               class="text-[18px] text-pearl-white whitespace-pre-wrap"
             >
               {t("about-web")}
             </p>
             <a
-              data-aos="fade-up"
+              data-reveal
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -248,7 +245,7 @@
                   class="flex items-center justify-center w-[30px] h-[30px] bg-white/10 rounded-full md:group-hover:bg-mint-green transition-colors duration-300"
                 >
                   <img
-                    src="/curva-umi-support/img/discord.svg"
+                    src={withBase("/img/discord.svg")}
                     class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
                     alt="Discord"
                     width="16"
@@ -263,7 +260,7 @@
           </div>
           <div class="flex items-center justify-center mt-[10px]">
             <p
-              data-aos="fade-up"
+              data-reveal
               class="text-[12px] text-pearl-white/80 whitespace-pre-wrap"
             >
               {t("ps")}
@@ -273,16 +270,17 @@
 
         <!-- About / Profile Section -->
         <section id="about" class="glass-card p-[20px] md:p-[40px] scroll-mt-[80px]">
-          <h2
-            data-aos="fade-up"
+          <p
+            data-reveal
+            aria-hidden="true"
             class="text-[28px] md:text-[32px] mb-[20px] text-coral-sun font-bold tracking-[2px]"
           >
             {t("about-h2")}
-          </h2>
+          </p>
           <div class="md:flex items-start mt-[10px]">
-            <div data-aos="fade-up" class="max-w-[430px] mx-auto w-full">
+            <div data-reveal class="max-w-[430px] mx-auto w-full">
               <img
-                src="/curva-umi-support/img/picture.jpeg"
+                src={withBase("/design/01/picture.jpeg")}
                 alt="來羽うみ (Curva Umi)"
                 class="w-full h-auto object-cover rounded-lg"
                 width="814"
@@ -293,62 +291,62 @@
             </div>
             <div class="flex-1 mt-[15px] md:mt-0 md:ml-[15px] lg:ml-[30px]">
               <h1
-                data-aos="fade-up"
+                data-reveal
                 class="text-[26px] md:text-[30px] font-bold text-coral-sun mb-[10px]"
               >
                 <span>{t("name")}</span>
                 <span class="text-[18px] md:text-[20px] font-medium ml-[6px]">{t("name-title")}</span>
               </h1>
               <p
-                data-aos="fade-up"
+                data-reveal
                 class="text-[17px] md:text-[18px] text-pearl-white mb-[15px] whitespace-pre-wrap leading-relaxed"
               >
                 {t("about")}
               </p>
 
-              <h3 data-aos="fade-up" class="text-[16px] font-semibold mb-[8px] text-pearl-white/90">
+              <h2 data-reveal class="text-[16px] font-semibold mb-[8px] text-pearl-white/90">
                 {t("info")}
-              </h3>
+              </h2>
               <ul class="grid grid-cols-1 md:grid-cols-2 gap-[8px] mb-[15px]">
                 <li
-                  data-aos="fade-up"
+                  data-reveal
                   class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                 >
                   <p>{`${t(profileInfo[0].titleKey)}: ${t(profileInfo[0].contentKey)}`}</p>
                 </li>
                 <li
-                  data-aos="fade-up"
+                  data-reveal
                   class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                 >
                   <p>{`${t(profileInfo[1].titleKey)}: ${profileInfo[1].content}`}</p>
                 </li>
                 <li
-                  data-aos="fade-up"
+                  data-reveal
                   class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                 >
                   <p>{`${mbtiInfo.title}: ${mbtiInfo.content}`}</p>
                 </li>
                 <li
-                  data-aos="fade-up"
+                  data-reveal
                   class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                 >
                   <p>{`${t(profileInfo[2].titleKey)}: ${t(profileInfo[2].contentKey)}`}</p>
                 </li>
                 <li
-                  data-aos="fade-up"
+                  data-reveal
                   class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                 >
                   <p>{`${t(profileInfo[3].titleKey)}: ${t(profileInfo[3].contentKey)}`}</p>
                 </li>
               </ul>
 
-              <h3 data-aos="fade-up" class="text-[16px] font-semibold mb-[8px] text-pearl-white/90">
+              <h2 data-reveal class="text-[16px] font-semibold mb-[8px] text-pearl-white/90">
                 {t("tag")}
-              </h3>
+              </h2>
               <ul class="grid grid-cols-1 md:grid-cols-2 gap-[8px] mb-[15px]">
                 {#each profileTags as info}
                   <li
-                    data-aos="fade-up"
+                    data-reveal
                     class="p-[6px_12px] border rounded-[5px] border-mint-green/50 bg-white/10 text-[14px]"
                   >
                     <p>{`${t(info.titleKey)}:`}</p>
@@ -372,9 +370,9 @@
 
               <div class="flex items-center justify-between flex-wrap gap-[15px] mt-[20px]">
                 <div class="flex items-center gap-[10px]">
-                  <p data-aos="fade-up" class="text-[15px] font-medium">{t("social-links")}</p>
+                  <p data-reveal class="text-[15px] font-medium">{t("social-links")}</p>
                   <ul class="flex items-center gap-[10px]">
-                    <li data-aos="fade-up">
+                    <li data-reveal>
                       <a
                         href={TWITTER_URL}
                         target="_blank"
@@ -383,7 +381,7 @@
                         class="flex items-center justify-center w-[34px] h-[34px] bg-white/10 rounded-full group md:hover:bg-mint-green transition-colors duration-300"
                       >
                         <img
-                          src="/curva-umi-support/img/twitter-x.svg"
+                          src={withBase("/img/twitter-x.svg")}
                           class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
                           alt="X (Twitter)"
                           width="16"
@@ -393,7 +391,7 @@
                         />
                       </a>
                     </li>
-                    <li data-aos="fade-up">
+                    <li data-reveal>
                       <a
                         href={YOUTUBE_URL}
                         target="_blank"
@@ -402,7 +400,7 @@
                         class="flex items-center justify-center w-[34px] h-[34px] bg-white/10 rounded-full group md:hover:bg-mint-green transition-colors duration-300"
                       >
                         <img
-                          src="/curva-umi-support/img/youtube.svg"
+                          src={withBase("/img/youtube.svg")}
                           class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
                           alt="YouTube"
                           width="16"
@@ -417,7 +415,7 @@
 
                 <!-- Songlist CTA -->
                 <a
-                  data-aos="fade-up"
+                  data-reveal
                   href={localePath("/songlist")}
                   class="inline-flex items-center gap-[8px] px-[20px] py-[10px] rounded-xl bg-mint-green text-deep-sea font-bold text-[15px] hover:bg-coral-sun transition-colors duration-300 shadow-lg shadow-mint-green/20"
                 >
@@ -434,13 +432,13 @@
         <section id="covered" class="glass-card p-[20px] md:p-[40px] scroll-mt-[80px]">
           <div class="flex items-center justify-between flex-wrap gap-[10px] mb-[20px]">
             <h2
-              data-aos="fade-up"
+              data-reveal
               class="text-[28px] md:text-[32px] text-coral-sun font-bold tracking-[2px]"
             >
               {t("covered-h2")}
             </h2>
             <a
-              data-aos="fade-up"
+              data-reveal
               href={localePath("/songlist")}
               class="text-[14px] font-medium text-mint-green hover:text-white border border-mint-green/40 hover:border-mint-green px-[14px] py-[6px] rounded-lg transition-colors"
             >
@@ -451,12 +449,12 @@
           <div class="flex flex-col gap-[20px]">
             {#if videosList.length > 0}
               <div
-                data-aos="fade-up"
+                data-reveal
                 class="w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-mint-green/30 bg-black relative"
               >
                 {#if playingVideos[videosList[0].id]}
                   <iframe
-                    src={`https://www.youtube.com/embed/${videosList[0].id}?autoplay=1`}
+                    src={`https://www.youtube-nocookie.com/embed/${videosList[0].id}?autoplay=1`}
                     title={videosList[0].title}
                     class="w-full h-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -465,7 +463,7 @@
                 {:else}
                   <button
                     type="button"
-                    class="w-full h-full relative block cursor-pointer group focus:outline-none"
+                    class="w-full h-full relative block cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-green focus-visible:ring-offset-2 focus-visible:ring-offset-deep-sea"
                     onclick={() => playVideo(videosList[0].id)}
                     aria-label={`${t("play-video")}: ${videosList[0].title}`}
                   >
@@ -488,13 +486,13 @@
               <div class="grid grid-cols-1 md:grid-cols-2 gap-[15px]">
                 {#each videosList.slice(1) as video, i}
                   <div
-                    data-aos="fade-up"
-                    data-aos-delay={i * 100}
+                    data-reveal
+                    style={`--reveal-delay: ${i * 100}ms;`}
                     class="w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/20 hover:border-mint-green transition-colors bg-black relative"
                   >
                     {#if playingVideos[video.id]}
                       <iframe
-                        src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`}
                         title={video.title}
                         class="w-full h-full"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -503,7 +501,7 @@
                     {:else}
                       <button
                         type="button"
-                        class="w-full h-full relative block cursor-pointer group focus:outline-none"
+                        class="w-full h-full relative block cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-green focus-visible:ring-offset-2 focus-visible:ring-offset-deep-sea"
                         onclick={() => playVideo(video.id)}
                         aria-label={`${t("play-video")}: ${video.title}`}
                       >
@@ -527,7 +525,7 @@
             {#if shortsList.length > 0}
               <div class="mt-[10px]">
                 <h3
-                  data-aos="fade-up"
+                  data-reveal
                   class="text-[20px] mb-[15px] text-coral-sun font-bold tracking-[1px]"
                 >
                   {t("shorts-h3")}
@@ -535,13 +533,13 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-[15px]">
                   {#each shortsList as short, i}
                     <div
-                      data-aos="fade-up"
-                      data-aos-delay={i * 100}
+                      data-reveal
+                      style={`--reveal-delay: ${i * 100}ms;`}
                       class="w-full aspect-[9/16] rounded-xl overflow-hidden shadow-lg border border-white/20 hover:border-mint-green transition-colors bg-black relative"
                     >
                       {#if playingVideos[short.id]}
                         <iframe
-                          src={`https://www.youtube.com/embed/${short.id}?autoplay=1`}
+                          src={`https://www.youtube-nocookie.com/embed/${short.id}?autoplay=1`}
                           title={short.title}
                           class="w-full h-full"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -550,7 +548,7 @@
                       {:else}
                         <button
                           type="button"
-                          class="w-full h-full relative block cursor-pointer group focus:outline-none"
+                          class="w-full h-full relative block cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-green focus-visible:ring-offset-2 focus-visible:ring-offset-deep-sea"
                           onclick={() => playVideo(short.id)}
                           aria-label={`${t("play-video")}: ${short.title}`}
                         >
@@ -577,12 +575,12 @@
         <!-- Member Exclusive Videos Section -->
         <section id="members" class="glass-card p-[20px] md:p-[40px] scroll-mt-[80px]">
           <h2
-            data-aos="fade-up"
+            data-reveal
             class="text-[28px] md:text-[32px] text-coral-sun font-bold tracking-[2px] mb-[15px]"
           >
             {t("members-only-h2")}
           </h2>
-          <p data-aos="fade-up" class="text-pearl-white mb-[20px]">
+          <p data-reveal class="text-pearl-white mb-[20px]">
             {t("member-exclusive-desc")}
           </p>
 
@@ -593,8 +591,8 @@
                   href={`https://www.youtube.com/watch?v=${video.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-aos="fade-up"
-                  data-aos-delay={i * 100}
+                  data-reveal
+                  style={`--reveal-delay: ${i * 100}ms;`}
                   class="relative block w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/20 hover:border-mint-green transition-all duration-300 bg-black group"
                 >
                   <img
@@ -616,7 +614,7 @@
         <!-- Visual Design Section -->
         <section id="design" class="glass-card p-[20px] md:p-[40px] scroll-mt-[80px]">
           <h2
-            data-aos="fade-up"
+            data-reveal
             class="text-[28px] md:text-[32px] mb-[20px] text-coral-sun font-bold tracking-[2px]"
           >
             {t("design-h2")}
@@ -625,10 +623,10 @@
           <div class="space-y-[30px]">
             {#each designList as design, index}
               <div>
-                <h3 data-aos="fade-up" class="text-[20px] font-bold text-pearl-white mb-[10px]">
+                <h3 data-reveal class="text-[20px] font-bold text-pearl-white mb-[10px]">
                   {t(design.titleKey)}
                 </h3>
-                <div data-aos="fade-up" class="py-[10px]">
+                <div data-reveal class="py-[10px]">
                   <ul class="bg-white/5 flex items-center max-md:flex-col gap-[10px] p-[10px] rounded-lg">
                     {#each design.images as img, imgIdx}
                       <li class="flex-1">
@@ -653,7 +651,7 @@
                     </h4>
                     <ul class="grid md:grid-cols-2 gap-[12px]">
                       {#each design.members as member}
-                        <li data-aos="fade-up" class="bg-white/5 rounded-lg p-[12px]">
+                        <li data-reveal class="bg-white/5 rounded-lg p-[12px]">
                           <p class="text-[13px] text-mint-green font-medium">{t(member.roleKey)}</p>
                           <div class="flex items-center justify-between pt-[6px] gap-x-[10px]">
                             <p class="font-medium text-pearl-white">{member.name}</p>
@@ -667,9 +665,9 @@
                                     aria-label={`${member.name} X (Twitter)`}
                                     class="flex items-center justify-center w-[30px] h-[30px] bg-white/10 rounded-full group md:hover:bg-mint-green transition-colors duration-300"
                                   >
-                                    <img
-                                      src="/curva-umi-support/img/twitter-x.svg"
-                                      class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
+                                      <img
+                                        src={withBase("/img/twitter-x.svg")}
+                                        class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
                                       alt="X (Twitter)"
                                       width="16"
                                       height="16"
@@ -688,9 +686,9 @@
                                     aria-label={`${member.name} YouTube`}
                                     class="flex items-center justify-center w-[30px] h-[30px] bg-white/10 rounded-full group md:hover:bg-mint-green transition-colors duration-300 text-pearl-white"
                                   >
-                                    <img
-                                      src="/curva-umi-support/img/youtube.svg"
-                                      class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
+                                      <img
+                                        src={withBase("/img/youtube.svg")}
+                                        class="w-[16px] h-[16px] brightness-0 invert md:group-hover:brightness-100 md:group-hover:invert-0 transition-all duration-300"
                                       alt="YouTube"
                                       width="16"
                                       height="16"
@@ -720,7 +718,7 @@
         <section id="history" class="glass-card p-[20px] md:p-[40px] scroll-mt-[80px]">
           <div class="flex items-center justify-between flex-wrap gap-[12px] mb-[20px]">
             <h2
-              data-aos="fade-up"
+              data-reveal
               class="text-[28px] md:text-[32px] text-coral-sun font-bold tracking-[2px]"
             >
               {t("about-history")}
@@ -829,10 +827,14 @@
   </div>
 </div>
 
-<style lang="postcss">
-  @reference "../../assets/css/main.css";
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl hover:bg-white/10 transition-colors duration-500;
+<style>
+  @media (max-width: 767px) {
+    .bubble:nth-child(n + 16) {
+      display: none;
+    }
+    .bubble-glow:nth-child(n + 3) {
+      display: none;
+    }
   }
 
   .bubble {

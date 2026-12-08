@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ui } from "../i18n/ui";
+import { localePath } from "../utils/paths";
+
+const ja = ui.ja;
+const zh = ui.zh;
+---
+
+<Layout title="404" noindex={true}>
+  <section class="min-h-[75vh] flex items-center justify-center px-[16px] pt-[90px] pb-[60px]">
+    <div class="glass-card max-w-[600px] w-full p-[28px] md:p-[44px] text-center space-y-[20px]">
+      <p class="text-[52px] md:text-[64px] font-bold text-coral-sun tracking-widest leading-none">
+        404
+      </p>
+      <div class="space-y-[8px]">
+        <h1 class="text-[22px] md:text-[26px] font-bold text-pearl-white">
+          {ja["not-found-title"]}
+        </h1>
+        <p class="text-[14px] md:text-[15px] text-pearl-white/75">
+          {ja["not-found-desc"]}
+        </p>
+      </div>
+
+      <div class="border-t border-white/10 pt-[16px] space-y-[6px]">
+        <p class="text-[16px] font-semibold text-mint-green">
+          {zh["not-found-title"]}
+        </p>
+        <p class="text-[13px] text-pearl-white/70">
+          {zh["not-found-desc"]}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-[12px] pt-[8px]">
+        <a
+          href={localePath("ja", "/")}
+          class="px-[18px] py-[10px] rounded-xl bg-mint-green text-deep-sea font-bold text-[14px] hover:bg-coral-sun transition-colors shadow-lg shadow-mint-green/20"
+        >
+          {ja["back-home"]} (日本語)
+        </a>
+        <a
+          href={localePath("zh", "/")}
+          class="px-[18px] py-[10px] rounded-xl bg-white/10 border border-mint-green/40 text-pearl-white font-semibold text-[14px] hover:bg-mint-green hover:text-deep-sea transition-colors"
+        >
+          {zh["back-home"]} (繁中)
+        </a>
+        <a
+          href={localePath("ja", "/songlist")}
+          class="px-[18px] py-[10px] rounded-xl bg-white/5 border border-white/15 text-mint-green font-medium text-[14px] hover:bg-white/15 transition-colors"
+        >
+          🎵 {ja["go-songlist"]} / {zh["go-songlist"]}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

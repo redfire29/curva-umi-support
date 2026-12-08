@@ -1,4 +1,5 @@
 import type { ui } from "../i18n/ui";
+import { withBase } from "../utils/paths";
 
 export type UiKey = keyof typeof ui.ja;
 
@@ -140,17 +141,17 @@ export const designList: DesignEntry[] = [
     titleKey: "design01",
     images: [
       {
-        src: "/curva-umi-support/design/01/picture.jpeg",
+        src: withBase("/design/01/picture.jpeg"),
         width: 814,
         height: 1200,
       },
       {
-        src: "/curva-umi-support/design/01/picture2.jpeg",
+        src: withBase("/design/01/picture2.jpeg"),
         width: 1209,
         height: 1480,
       },
       {
-        src: "/curva-umi-support/design/01/picture3.jpeg",
+        src: withBase("/design/01/picture3.jpeg"),
         width: 1461,
         height: 1487,
       },
@@ -266,19 +267,19 @@ export const historyList: HistoryItem[] = [
   {
     time: "2026-02-13",
     contentKey: "history-20260213-1",
-    link: "https://www.youtube.com/live/fMuAT1PiFWM?si=fR_FvE-P879X569w",
+    link: "https://www.youtube.com/live/fMuAT1PiFWM",
     songlistDate: "2026/02/13",
   },
   {
     time: "2026-02-06",
     contentKey: "history-20260206-1",
-    link: "https://www.youtube.com/live/Mi8057rFUUw?si=lNGBmIEF3UtAfKww",
+    link: "https://www.youtube.com/live/Mi8057rFUUw",
     songlistDate: "2026/02/06",
   },
   {
     time: "2026-01-22",
     contentKey: "history-20260122-1",
-    link: "https://www.youtube.com/live/qPItULFQajY?si=Jqtc5Yu8Yn3XgY-R",
+    link: "https://www.youtube.com/live/qPItULFQajY",
     songlistDate: "2026/01/22",
   },
   {
@@ -296,43 +297,43 @@ export const historyList: HistoryItem[] = [
   {
     time: "2025-11-26",
     contentKey: "history-20251126-1",
-    link: "https://www.youtube.com/live/m7pPUub8Sys?si=q12gGICR9Kd0dlC8",
+    link: "https://www.youtube.com/live/m7pPUub8Sys",
     songlistDate: "2025/11/26",
   },
   {
     time: "2025-11-03",
     contentKey: "history-20251103-1",
-    link: "https://www.youtube.com/live/TeEt649K6-g?si=2r4QMsWBa3UYOXKQ",
+    link: "https://www.youtube.com/live/TeEt649K6-g",
     songlistDate: "2025/11/03",
   },
   {
     time: "2025-10-02",
     contentKey: "history-20251002-1",
-    link: "https://www.youtube.com/live/0hcpR1LH35g?si=_zvatOC8_02dpOrI",
+    link: "https://www.youtube.com/live/0hcpR1LH35g",
     songlistDate: "2025/10/02",
   },
   {
     time: "2025-09-04",
     contentKey: "history-20250904-1",
-    link: "https://www.youtube.com/live/z_ZOos5Ez08?si=34PGQf8rEGEKgtkJ",
+    link: "https://www.youtube.com/live/z_ZOos5Ez08",
     songlistDate: "2025/09/04",
   },
   {
     time: "2025-08-04",
     contentKey: "history-20250804-1",
-    link: "https://www.youtube.com/live/9cahdDlSJXg?si=qqavhmn9ifU20SIx",
+    link: "https://www.youtube.com/live/9cahdDlSJXg",
     songlistDate: "2025/08/04",
   },
   {
     time: "2025-07-21",
     contentKey: "history-20250721-1",
-    link: "https://www.youtube.com/live/pA8CZnvr3w0?si=y7n2P2yjmnKzIWTB",
+    link: "https://www.youtube.com/live/pA8CZnvr3w0",
     songlistDate: "2025/07/21",
   },
   {
     time: "2025-06-19",
     contentKey: "history-20250619-1",
-    link: "https://www.youtube.com/live/-nNHZAV9Ijo?si=V0eerGe9kOMHGAEV",
+    link: "https://www.youtube.com/live/-nNHZAV9Ijo",
     songlistDate: "2025/06/19",
   },
   {
@@ -344,55 +345,55 @@ export const historyList: HistoryItem[] = [
   {
     time: "2025-05-05",
     contentKey: "history-20250505-1",
-    link: "https://www.youtube.com/live/hl35d_VJ6Ew?si=EVHJmRtqp9XzgydZ",
+    link: "https://www.youtube.com/live/hl35d_VJ6Ew",
     songlistDate: "2025/05/05",
   },
   {
     time: "2025-04-24",
     contentKey: "history-20250424-1",
-    link: "https://www.youtube.com/live/wPdS9uk_8B4?si=3tw1T6TGvTspmjnM",
+    link: "https://www.youtube.com/live/wPdS9uk_8B4",
     songlistDate: "2025/04/24",
   },
   {
     time: "2025-04-10",
     contentKey: "history-20250410-1",
-    link: "https://www.youtube.com/live/R-ZaTGDJej4?si=E2yjP5CeCSI2KViZ",
+    link: "https://www.youtube.com/live/R-ZaTGDJej4",
     songlistDate: "2025/04/10",
   },
   {
     time: "2025-03-31",
     contentKey: "history-20250331-1",
-    link: "https://www.youtube.com/live/T8qAMNmxeCc?si=gLPMcur7TgBlUc_5",
+    link: "https://www.youtube.com/live/T8qAMNmxeCc",
     songlistDate: "2025/03/31",
   },
   {
     time: "2025-03-20",
     contentKey: "history-20250320-1",
-    link: "https://www.youtube.com/live/xaSPFvWIHhk?si=wmdrFwqzyxyYO0-a",
+    link: "https://www.youtube.com/live/xaSPFvWIHhk",
     songlistDate: "2025/03/20",
   },
   {
     time: "2025-02-27",
     contentKey: "history-20250227-1",
-    link: "https://www.youtube.com/live/w3AhT1-zTWU?si=--9AmD35XhFINtdT",
+    link: "https://www.youtube.com/live/w3AhT1-zTWU",
     songlistDate: "2025/02/27",
   },
   {
     time: "2025-02-20",
     contentKey: "history-20250220-1",
-    link: "https://www.youtube.com/live/kxVDGFxgOYQ?si=7wBLDuXVbKT5nDGK",
+    link: "https://www.youtube.com/live/kxVDGFxgOYQ",
     songlistDate: "2025/02/20",
   },
   {
     time: "2025-02-11",
     contentKey: "history-20250211-1",
-    link: "https://www.youtube.com/live/TOeNTd-pHtI?si=0j63Qov-tBfHUapO",
+    link: "https://www.youtube.com/live/TOeNTd-pHtI",
     songlistDate: "2025/02/11",
   },
   {
     time: "2025-01-23",
     contentKey: "history-20250123-1",
-    link: "https://www.youtube.com/live/HRq1MVhPS5A?si=fg21_CmPBtaWUSAW",
+    link: "https://www.youtube.com/live/HRq1MVhPS5A",
   },
   {
     time: "2024-12-07",

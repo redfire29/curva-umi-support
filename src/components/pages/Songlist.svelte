@@ -1,7 +1,6 @@
 <script>
   import { onMount } from "svelte";
   import { slide } from "svelte/transition";
-  import { gsap } from "gsap";
   import YoutubePlayer from "../YoutubePlayer.svelte";
   import { useSonglist } from "../../composables/useSonglist.svelte.js";
 
@@ -9,7 +8,6 @@
   const t = (key) => messages[key] ?? key;
 
   let contentRef;
-  let wave1, wave2;
   let filterPanelHeight = $state(0);
 
   const songlistState = useSonglist(songListArray);
@@ -47,19 +45,6 @@
     isMobile = window.innerWidth < 1024;
     filterExpanded = !isMobile;
     window.addEventListener("resize", checkMobile);
-
-    if (wave1)
-      gsap.fromTo(
-        wave1,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 20, repeat: -1, ease: "linear" },
-      );
-    if (wave2)
-      gsap.fromTo(
-        wave2,
-        { attr: { x: -40 } },
-        { attr: { x: 136 }, duration: 15, repeat: -1, ease: "linear" },
-      );
 
     return () => {
       window.removeEventListener("resize", checkMobile);
@@ -192,7 +177,7 @@
               <div class="flex flex-col gap-[12px]" transition:slide={{ duration: 300 }}>
                 <!-- Search Inputs -->
                 <div class="flex flex-col md:flex-row gap-[10px]">
-                  <div class="flex-1 flex bg-white/10 rounded-lg overflow-hidden border border-mint-green/30 focus-within:border-mint-green transition-colors items-center">
+                  <div class="flex-1 flex bg-white/10 rounded-lg overflow-hidden border border-mint-green/30 focus-within:border-mint-green focus-within:ring-2 focus-within:ring-mint-green/60 transition-colors items-center">
                     <span class="pl-[12px] text-pearl-white/50 shrink-0" aria-hidden="true">
                       <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8"></circle>
@@ -220,7 +205,7 @@
                     </div>
                   </div>
 
-                  <div class="flex-1 flex bg-white/10 rounded-lg overflow-hidden border border-mint-green/30 focus-within:border-mint-green transition-colors items-center">
+                  <div class="flex-1 flex bg-white/10 rounded-lg overflow-hidden border border-mint-green/30 focus-within:border-mint-green focus-within:ring-2 focus-within:ring-mint-green/60 transition-colors items-center">
                     <span class="pl-[12px] text-pearl-white/50 shrink-0" aria-hidden="true">
                       <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8"></circle>
@@ -444,9 +429,9 @@
                                   class="p-[8px] rounded-full hover:bg-white/10 transition-colors text-mint-green shrink-0 cursor-pointer"
                                   title={t("toggle-favorite")}
                                   aria-label={`${t("toggle-favorite")}: ${song.songName}`}
-                                  aria-pressed={songlistState.favorites.includes(song.songLink)}
+                                  aria-pressed={songlistState.isFavorite(song.songLink)}
                                 >
-                                  {@render heartIcon(songlistState.favorites.includes(song.songLink))}
+                                  {@render heartIcon(songlistState.isFavorite(song.songLink))}
                                 </button>
                               </li>
                             {/if}
@@ -495,9 +480,9 @@
                         class="p-[8px] rounded-full hover:bg-white/10 transition-colors text-mint-green cursor-pointer"
                         title={t("toggle-favorite")}
                         aria-label={`${t("toggle-favorite")}: ${group.songName}`}
-                        aria-pressed={songlistState.favorites.includes(group.mostRecent.songLink)}
+                        aria-pressed={songlistState.isFavorite(group.mostRecent.songLink)}
                       >
-                        {@render heartIcon(songlistState.favorites.includes(group.mostRecent.songLink))}
+                        {@render heartIcon(songlistState.isFavorite(group.mostRecent.songLink))}
                       </button>
 
                       <button
@@ -548,7 +533,7 @@
             {#if (songlistState.viewMode === "stream" && songlistState.visibleGroupsCount === 0) || (songlistState.viewMode === "song" && songlistState.groupedSongArray.length === 0)}
               <div class="glass-card p-[40px] text-center flex flex-col items-center justify-center space-y-[15px] animate-fadeIn">
                 <span class="text-[50px] opacity-70" aria-hidden="true">🐧❓</span>
-                {#if songlistState.showOnlyFavorites && !songlistState.searchWord && !songlistState.searchSingerInput && !songlistState.selectedYear}
+                {#if songlistState.showOnlyFavorites && !songlistState.hasNonFavoriteFilter}
                   <h2 class="text-[18px] font-bold text-mint-green">
                     {t("emptyFavTitle")}
                   </h2>
@@ -596,29 +581,9 @@
         />
       </defs>
       <g class="parallax">
-        <use bind:this={wave1} href="#gentle-wave-sl" x="48" y="0" fill="rgba(255, 255, 255, 0.1)" />
-        <use bind:this={wave2} href="#gentle-wave-sl" x="48" y="3" fill="rgba(255, 255, 255, 0.05)" />
+        <use class="wave-layer" style="--wave-duration: 20s;" href="#gentle-wave-sl" x="-40" y="0" fill="rgba(255, 255, 255, 0.1)" />
+        <use class="wave-layer" style="--wave-duration: 15s;" href="#gentle-wave-sl" x="-40" y="3" fill="rgba(255, 255, 255, 0.05)" />
       </g>
     </svg>
   </div>
 </div>
-
-<style lang="postcss">
-  @reference "../../assets/css/main.css";
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl hover:bg-white/10 transition-colors duration-500;
-  }
-  .animate-fadeIn {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

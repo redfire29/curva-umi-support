@@ -136,6 +136,11 @@ export function useSonglist(songListArray) {
     return ["", ...Array.from(months).sort((a, b) => a.localeCompare(b))];
   });
 
+  const isFavorite = (songLink) => {
+    const normalizedLink = normalizeSongLink(songLink);
+    return normalizedLink ? favorites.includes(normalizedLink) : false;
+  };
+
   const showSongArray = $derived.by(() => {
     const wordTerm = debouncedSearchWord.trim().toLowerCase();
     const singerTerm = debouncedSearchSingerInput.trim().toLowerCase();
@@ -160,7 +165,7 @@ export function useSonglist(songListArray) {
       }
 
       const filteredSongs = group.songList.map((song) => {
-        const favMatch = !showOnlyFavorites || favorites.includes(song.songLink);
+        const favMatch = !showOnlyFavorites || isFavorite(song.songLink);
         const wordMatch =
           !wordTerm ||
           (song.songName && song.songName.toLowerCase().includes(wordTerm));
@@ -409,6 +414,14 @@ export function useSonglist(songListArray) {
         showOnlyFavorites
       );
     },
+    get hasNonFavoriteFilter() {
+      return (
+        debouncedSearchWord.trim() !== "" ||
+        debouncedSearchSingerInput.trim() !== "" ||
+        selectedYear !== "" ||
+        selectedDate !== ""
+      );
+    },
 
     get availableYears() {
       return availableYears;
@@ -460,6 +473,7 @@ export function useSonglist(songListArray) {
       return expandedStreams;
     },
 
+    isFavorite,
     isStreamExpanded,
     toggleStreamCollapse,
     expandAllStreams,

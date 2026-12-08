@@ -1,4 +1,5 @@
 <script>
+  import { fly } from "svelte/transition";
   let { isMobile, currentSong, isOpen, onClose, messages = {} } = $props();
   const t = (key) => messages[key] || key;
 
@@ -97,6 +98,20 @@
     isExpanded = false;
     if (onClose) onClose();
   };
+
+  $effect(() => {
+    if (!isMobile || !isOpen || typeof window === "undefined") return;
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      if (isExpanded) {
+        isExpanded = false;
+      } else {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 </script>
 
 {#if !isMobile}
@@ -111,7 +126,7 @@
           </div>
         {:else}
           <iframe
-            src={`https://www.youtube.com/embed/${iframeID}?autoplay=1&start=${iframeStart}`}
+            src={`https://www.youtube-nocookie.com/embed/${iframeID}?autoplay=1&start=${iframeStart}`}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen
             title={currentSong?.songName || "YouTube video player"}
@@ -145,16 +160,18 @@
   <!-- Mobile Player Drawer -->
   <div use:portal>
     <div
-      class="fixed z-[999] transition-all duration-300 ease-out bg-[#002B49] border-t border-mint-green/30 shadow-[0_-5px_20px_rgba(0,0,0,0.5)] flex flex-col font-sans {isOpen ? 'translate-y-0' : 'translate-y-full'} bottom-0 left-0 right-0 {isExpanded ? 'h-[100dvh] rounded-none' : 'h-[100px] rounded-t-none border-t-0'}"
+      in:fly={{ y: 120, duration: 250 }}
+      out:fly={{ y: 120, duration: 200 }}
+      class="fixed z-[999] transition-all duration-300 ease-out bg-[#002B49] border-t border-mint-green/30 shadow-[0_-5px_20px_rgba(0,0,0,0.5)] flex flex-col font-sans bottom-0 left-0 right-0 {isExpanded ? 'h-[100dvh] rounded-none' : 'h-[100px] rounded-t-none border-t-0'}"
     >
       <!-- Handle -->
       <button
         type="button"
-        class="absolute left-0 right-0 flex justify-center items-center z-20 cursor-pointer h-[30px] transition-all duration-300 touch-action-none {isExpanded ? 'top-[10px]' : '-top-[30px]'}"
+        class="absolute left-0 right-0 flex justify-center items-center z-20 cursor-pointer h-[30px] transition-all duration-300 touch-none {isExpanded ? 'top-[10px]' : '-top-[30px]'}"
         onclick={toggleFullPlayer}
         ontouchstart={onTouchStart}
         ontouchend={onTouchEnd}
-        aria-label={isExpanded ? t("collapse-all") : t("expand-all")}
+        aria-label={isExpanded ? t("player-collapse") : t("player-expand")}
         aria-expanded={isExpanded}
       >
         <div class="flex flex-col items-center justify-center gap-[4px] bg-[#002B49] border-t border-x border-mint-green/30 px-[20px] h-full shadow-[0_-5px_10px_rgba(0,0,0,0.3)] transition-all duration-300 {isExpanded ? 'rounded-full px-0 bg-white/10 border-none' : 'rounded-t-xl w-[120px]'}">
@@ -170,7 +187,7 @@
         type="button"
         class="absolute right-[15px] top-[15px] z-30 w-[30px] h-[30px] flex items-center justify-center bg-black/20 rounded-full cursor-pointer hover:bg-red-500/20 active:scale-95 transition-all"
         onclick={handleClose}
-        aria-label={t("nav-menu-close")}
+        aria-label={t("player-close")}
       >
         <span class="text-[14px] text-pearl-white hover:text-red-400">✕</span>
       </button>
@@ -180,7 +197,7 @@
         <div class="bg-black rounded-lg overflow-hidden flex-shrink-0 relative transition-all duration-300 shadow-xl {isExpanded ? 'w-full aspect-video max-h-[60vh]' : 'h-full aspect-video'}">
           {#if iframeID}
             <iframe
-              src={`https://www.youtube.com/embed/${iframeID}?autoplay=1&start=${iframeStart}`}
+              src={`https://www.youtube-nocookie.com/embed/${iframeID}?autoplay=1&start=${iframeStart}`}
               allow="autoplay; encrypted-media; picture-in-picture"
               allowfullscreen
               title={currentSong?.songName || "YouTube video player"}
@@ -192,13 +209,13 @@
               type="button"
               class="absolute top-0 left-0 w-full h-full bg-transparent cursor-pointer"
               onclick={toggleFullPlayer}
-              aria-label={t("expand-all")}
+              aria-label={t("player-expand")}
             ></button>
           {/if}
         </div>
 
         <div
-          class="flex flex-col overflow-hidden transition-all duration-300 touch-action-none {isExpanded ? 'items-center text-center w-full px-[20px]' : 'flex-1 justify-center items-start'}"
+          class="flex flex-col overflow-hidden transition-all duration-300 touch-none {isExpanded ? 'items-center text-center w-full px-[20px]' : 'flex-1 justify-center items-start'}"
           ontouchstart={onTouchStart}
           ontouchend={onTouchEnd}
         >
@@ -245,23 +262,3 @@
     </div>
   </div>
 {/if}
-
-<style lang="postcss">
-  @reference "../assets/css/main.css";
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl hover:bg-white/10 transition-colors duration-500;
-  }
-  .animate-fadeIn {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

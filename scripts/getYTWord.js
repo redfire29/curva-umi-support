@@ -40,7 +40,6 @@ commentBlock.querySelectorAll('a').forEach((item, index) => {
     var partRight = sepMatch ? sepMatch[2].trim() : '';
 
     var data = {
-        showDate: true,
         songName: sepMatch ? (songSing ? partRight : partLeft) : contentPart,
         singer: sepMatch ? (songSing ? partLeft : partRight) : '',
         songTime: formatSongTime(rawTime),
@@ -59,8 +58,6 @@ const date = dateMatch
 const songData = {
     date,
     streamName,
-    showList: true,
-    showDate: true,
     songList: array,
 };
 

@@ -1,4 +1,7 @@
 <script>
+  import { DISCORD_URL } from '../data/profile';
+  import { withBase } from '../utils/paths';
+
   let { locale = 'ja', messages = {} } = $props();
 
   const t = (key) => messages[key] || key;
@@ -26,7 +29,7 @@
     </button>
     <div class="flex items-center justify-between max-md:flex-col-reverse">
       <a
-        href="https://t.co/oKazNascfC"
+        href={DISCORD_URL}
         target="_blank"
         rel="noopener noreferrer"
         class="group flex items-center gap-[8px] max-md:mt-[10px]"
@@ -35,7 +38,7 @@
           class="flex items-center justify-center w-[30px] h-[30px] bg-white/10 rounded-full md:group-hover:bg-mint-green transition-colors duration-300"
         >
           <img
-            src="/curva-umi-support/img/discord.svg"
+            src={withBase('/img/discord.svg')}
             class="invert opacity-80 md:group-hover:invert-0 md:group-hover:opacity-100 w-[16px]"
             alt="Discord"
             width="16"

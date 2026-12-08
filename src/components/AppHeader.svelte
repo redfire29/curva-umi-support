@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
+  import { BASE_URL, localePath as buildLocalePath } from '../utils/paths';
 
   let { locale = 'ja', messages = {}, isDark = false, isSonglist = false } = $props();
 
@@ -20,14 +21,7 @@
     };
   });
 
-  const localePath = (path) => {
-    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-    const prefix = locale === 'ja' ? '' : '/zh';
-    const base = '/curva-umi-support';
-    let url = `${base}${prefix}/${cleanPath}`;
-    if (!url.endsWith('/')) url += '/';
-    return url.replace(/\/+/g, '/');
-  };
+  const localePath = (path) => buildLocalePath(locale, path);
 
   const anchorHref = (id) => (isSonglist ? `${localePath('/')}#${id}` : `#${id}`);
 
@@ -45,11 +39,10 @@
 
   const switchLocale = (newLocale) => {
     const currentPath = window.location.pathname;
-    const base = '/curva-umi-support';
 
     let relativePath = currentPath;
-    if (currentPath.startsWith(base)) {
-      relativePath = currentPath.slice(base.length);
+    if (BASE_URL && currentPath.startsWith(BASE_URL)) {
+      relativePath = currentPath.slice(BASE_URL.length);
     }
 
     if (relativePath.startsWith('/zh/')) {
@@ -59,7 +52,7 @@
     }
 
     const newPrefix = newLocale === 'ja' ? '' : '/zh';
-    const newPath = `${base}${newPrefix}${relativePath}`.replace(/\/+/g, '/');
+    const newPath = `${BASE_URL}${newPrefix}${relativePath}`.replace(/\/+/g, '/');
     const newUrl = `${newPath}${window.location.search}${window.location.hash}`;
 
     window.location.href = newUrl;
